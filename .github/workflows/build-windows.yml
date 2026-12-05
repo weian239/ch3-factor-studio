@@ -1,0 +1,24 @@
+name: Build Windows portable
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements-build-lock.txt
+      - run: python -B -m unittest discover -s tests -v
+      - run: python scripts/build_windows.py
+      - run: dist/CH3FactorStudio/CH3FactorStudio.exe --self-test --self-test-output frozen-smoke.json --workspace workspace/frozen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CH3FactorStudio-windows-x64
+          path: |
+            release/*.zip
+            release/SHA256SUMS.txt
+            frozen-smoke.json

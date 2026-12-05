@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CH3 Factor Studio · 因子归因研究台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-icon">∑</span><span>CH<span class="brand-dot">·</span>3<small>因子归因研究台</small></span></a>
+<div class="nav-label">研究工作区</div>
+<nav>
+<button class="nav-item active" data-tab="overview"><span>◫</span> 收益归因</button>
+<button class="nav-item" data-tab="compare"><span>⇄</span> 策略对照</button>
+<button class="nav-item" data-tab="rolling"><span>⌁</span> 滚动暴露</button>
+<button class="nav-item" data-tab="stress"><span>◎</span> 风险情景</button>
+<button class="nav-item" data-tab="ai"><span>✧</span> AI研究助手</button>
+</nav>
+<div class="side-sep"></div>
+<button class="import-nav" id="upload-open"><span>＋</span> 导入我的策略</button>
+<div class="sidebar-foot"><span class="connection"></span> 本地计算<div>OLS · Newey–West HAC<br>数据与计算口径均可追溯</div><button id="method-open">查看模型与数据说明 ↗</button></div>
+</aside>
+<div class="workspace">
+<header><div class="breadcrumb">策略研究 <span>/</span> CH-3 三因子</div><div class="header-right"><span id="dataset-pill">示例数据</span><button class="btn small" id="export-all">下载归因报告 ↓</button></div></header>
+<main>
+<div class="page-heading"><div><div class="eyebrow">PORTFOLIO ATTRIBUTION</div><h1 id="page-title">看清收益背后的风格</h1><p id="page-desc">把市场、规模与价值暴露，放在同一套可核验的分析框架里。</p></div><div class="formula-chip">R − R<sub>f</sub> = α + β<sub>M</sub>MKT + β<sub>S</sub>SMB + β<sub>V</sub>VMG + ε</div></div>
+<section class="controls panel">
+<div class="control-row">
+<label>数据来源<select id="dataset"></select></label>
+<label class="wide">分析策略<select id="strategy"></select></label>
+<label>归因口径<select id="mode"><option value="strategy">策略自身 − 无风险利率</option><option value="active">策略 − 基准</option><option value="difference">新版 − 原版</option></select></label>
+<label class="wide">对照 / 基准<select id="benchmark"></select></label>
+</div>
+<div class="control-bottom"><div class="date-group"><label>开始月份<input id="start" type="month" aria-label="开始月份"></label><span>—</span><label>结束月份<input id="end" type="month" aria-label="结束月份"></label></div><label class="inline-label">HAC 阶数<select id="lags"><option>0</option><option>1</option><option selected>3</option><option>6</option></select></label><button class="btn primary" id="run">运行归因</button><span id="run-state" role="status">正在加载示例…</span></div>
+</section>
+<div id="error" class="error hidden" role="alert"></div>
+<div class="sample-line"><span id="sample-info">等待分析</span><span id="sample-note"></span></div>
+<div id="warnings"></div>
+<article id="factor-banner" class="factor-banner panel"><div><strong id="factor-name">正在读取因子来源</strong><p id="factor-description">公开版不附带第三方市场数据或私人研究记录。</p></div><div><button class="btn" id="factor-open">导入因子CSV</button><button class="text-btn" id="factor-restore">恢复合成演示</button></div></article>
+<section id="metrics" class="metrics"></section>
+<section id="overview" class="tab-section active">
+<div class="chart-grid">
+<article class="panel"><div class="panel-heading"><div><h2>风格暴露</h2><p>系数估计与 95% HAC 置信区间</p></div><span class="quiet">β</span></div><div id="beta-chart" class="beta-chart"></div><div class="footnote">系数为历史收益敏感度。SMB 为小盘减大盘，VMG 为高 E/P 减低 E/P。</div></article>
+<article class="panel"><div class="panel-heading"><div><h2>平均月度收益来源</h2><p id="contribution-desc">各项贡献相加，与平均月收益对账</p></div><span class="quiet">百分点 / 月</span></div><div id="mean-chart" class="mean-chart"></div><div class="footnote">全样本事后分解。单月剩余 = alpha + 当月残差。</div></article>
+</div>
+<article class="panel monthly-panel"><div class="panel-heading"><div><h2>逐月收益贡献</h2><p>查看每个月的实际收益，以及三种风格的贡献</p></div><div class="legend"><span class="mkt">市场</span><span class="smb">规模</span><span class="vmg">价值</span><span class="residual">因子后剩余</span></div></div><div id="monthly-chart" class="plot"></div><div class="table-toolbar"><span>点击表头可排序 · 收益与贡献以百分比显示</span><button class="text-btn" id="download-monthly">下载月度贡献 CSV</button></div><div class="table-wrap"><table id="monthly-table"></table></div></article>
+<article class="insight panel"><span class="insight-mark">i</span><div><h2>如何阅读这组结果</h2><p id="insight"></p></div></article>
+</section>
+<section id="compare" class="tab-section">
+<article id="experiment-panel" class="panel hidden"><div class="panel-heading"><div><h2>本轮改动与回测结果</h2><p id="experiment-rule"></p></div></div><div id="experiment-tables"></div></article>
+<article class="panel"><div class="panel-heading"><div><h2>共同月份的策略对照</h2><p id="compare-note">策略使用同一组因子和月份，区间与当前分析一致。</p></div><button class="text-btn" id="download-exposure">下载当前回归 CSV</button></div><div class="table-wrap"><table id="compare-table"></table></div></article>
+<article class="panel comparison-action"><h2>直接检测一项改动</h2><p>选择新版策略与原版作为对照，将归因口径切换为「新版 − 原版」。市场、规模和价值系数表示改动带来的暴露差异。</p><button class="btn" id="difference-mode">切换到收益差回归</button></article>
+</section>
+<section id="rolling" class="tab-section"><article class="panel"><div class="panel-heading"><div><h2>暴露随时间如何变化</h2><p>窗口内使用相同的 CH-3 回归口径</p></div><label class="inline-label">窗口<select id="window"><option value="12">12个月</option><option value="36" selected>36个月</option><option value="60">60个月</option></select></label></div><div id="rolling-content"></div></article></section>
+<section id="stress" class="tab-section"><div class="chart-grid"><article class="panel stress-controls"><div class="panel-heading"><div><h2>设定一个风格情景</h2><p>输入三项因子的假设涨跌幅，计算历史暴露对应的影响</p></div></div><div id="sliders"></div><button class="text-btn" id="stress-reset">恢复初始情景</button></article><article class="panel stress-result"><span>历史暴露对应的情景影响</span><strong id="stress-total">—</strong><p id="stress-subtitle"></p><div id="stress-breakdown"></div><div class="footnote">固定当前估计的 beta，仅计算三因子影响。alpha、残差、流动性变化及暴露漂移均可能影响实际收益。</div></article></div></section>
+<footer><span>CH-3 · 中国市场三因子收益归因</span><span id="factor-date">因子快照加载中</span><button class="text-btn" id="method-bottom">方法与数据</button></footer>
+</main>
+</div>
+<dialog id="import-dialog"><div class="dialog-header"><div><h2>导入策略收益</h2><p>将 CSV 列映射到日期、策略与收益，支持日频和月频。</p></div><button class="close-btn" data-close="import-dialog" aria-label="关闭">×</button></div>
+<div class="upload-zone"><input type="file" id="file" accept=".csv,.txt"><label for="file"><strong>选择 CSV 文件</strong><span>UTF-8 / GB18030 · 最大 10 MB</span></label></div>
+<button class="text-btn" id="template">下载月收益模板</button><div id="upload-error" class="error hidden" role="alert"></div>
+<div id="mapping" class="hidden">
+<div class="mapping-grid"><label>日期列<select id="map-date"></select></label><label>净值 / 收益列<select id="map-value"></select></label><label>策略名称列（可选）<select id="map-strategy"></select></label><label>基准列（可选）<select id="map-benchmark"></select></label><label>数据类型<select id="kind"><option value="return">收益率</option><option value="nav">净值</option></select></label><label>数据频率<select id="frequency"><option value="monthly">每月一行</option><option value="daily">每天一行</option></select></label><label>收益单位<select id="unit"><option value="decimal">小数（0.01 = 1%）</option><option value="percent">百分数（1 = 1%）</option></select></label><label>单条策略名称<input id="upload-name" value="我的策略"></label></div>
+<label class="checkbox"><input type="checkbox" id="exclude-last" checked> 日频数据末月未到自然月末时，排除该月</label><p class="helper">若文件已含末月最后交易日，可取消排除。月频净值需包含一个前置月末基期。收益请使用已扣除所需费用的版本。</p><div class="table-wrap preview"><table id="preview-table"></table></div><p id="preview-count" class="helper"></p><button class="btn primary" id="import-confirm">确认导入并分析</button></div>
+</dialog>
+<dialog id="method-dialog"><div class="dialog-header"><h2>模型与数据口径</h2><button class="close-btn" data-close="method-dialog" aria-label="关闭">×</button></div><div class="method-copy">
+<p>CH-3 使用市场超额收益 MKT、规模 SMB 和 E/P 价值 VMG。策略自身归因的左侧为策略收益减 rf，主动收益和策略差回归的左侧直接相减。</p>
+<p>带截距 OLS，Newey–West Bartlett HAC，默认滞后3阶，不做小样本修正，置信区间与 p 值使用正态参考。CAPM 使用同一月份，支持比较调整后 R²。</p>
+<p>公开版仅内置确定性生成的合成因子和合成策略，用于演示操作，不能视为真实中国市场归因。请从有权使用的数据来源获取CH-3因子，导入自己的因子与策略收益。界面和报告标明当前来源及文件哈希。</p>
+<p>策略收益请使用你确认过成本口径的数据，软件不重复扣费。数据与因子的有效月份必须对齐，内部缺月会阻止回归。用户导入的因子不会被软件自动认证为真实CH-3。</p>
+<p>逐月贡献可以相加。跨月复利收益需要另行链接。全样本 beta 用于事后解释，风险情景使用固定 beta，不表示真实持仓调整后的收益。</p>
+<p>上传策略收益在本机内存处理，刷新后清空。导入因子保存在软件工作目录workspace，恢复演示仅切换当前来源，保留已导入文件。服务只监听127.0.0.1。可选AI评审需勾选发送统计摘要，可能产生模型接口费用。</p>
+</div></dialog>
+<script src="/app.js" defer></script>
+<script src="/ai.js" defer></script>
+<script src="/factors.js" defer></script>
+</body></html>

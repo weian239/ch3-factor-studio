@@ -1,0 +1,1760 @@
+{
+  "labels": {
+    "demo_original": "合成策略A · 原版",
+    "demo_variant": "合成策略A · 改动版",
+    "demo_small": "合成策略B · 高小盘暴露",
+    "demo_benchmark": "合成市场基准"
+  },
+  "benchmarks": {
+    "demo_original": "demo_benchmark",
+    "demo_variant": "demo_original",
+    "demo_small": "demo_benchmark"
+  },
+  "datasets": [
+    {
+      "id": "synthetic-demo",
+      "name": "合成演示 · 72个月 · 非真实回测",
+      "note": "全部收益和因子由固定随机种子生成，仅用于学习操作；未模拟实际交易成本或成交条件。",
+      "primary": [
+        "demo_original",
+        "demo_variant",
+        "demo_small"
+      ],
+      "rows": [
+        {
+          "date": "2020-11",
+          "strategy": "demo_original",
+          "return": 0.054767270149657536,
+          "complete": true
+        },
+        {
+          "date": "2020-12",
+          "strategy": "demo_original",
+          "return": 0.026999924596389592,
+          "complete": true
+        },
+        {
+          "date": "2021-01",
+          "strategy": "demo_original",
+          "return": 0.01829000717200452,
+          "complete": true
+        },
+        {
+          "date": "2021-02",
+          "strategy": "demo_original",
+          "return": -0.004779433125437816,
+          "complete": true
+        },
+        {
+          "date": "2021-03",
+          "strategy": "demo_original",
+          "return": -0.046178829689201784,
+          "complete": true
+        },
+        {
+          "date": "2021-04",
+          "strategy": "demo_original",
+          "return": 0.0005563558777823066,
+          "complete": true
+        },
+        {
+          "date": "2021-05",
+          "strategy": "demo_original",
+          "return": 0.014436729698184885,
+          "complete": true
+        },
+        {
+          "date": "2021-06",
+          "strategy": "demo_original",
+          "return": -0.016005011417794555,
+          "complete": true
+        },
+        {
+          "date": "2021-07",
+          "strategy": "demo_original",
+          "return": 0.09909021354433456,
+          "complete": true
+        },
+        {
+          "date": "2021-08",
+          "strategy": "demo_original",
+          "return": -0.04144312900680132,
+          "complete": true
+        },
+        {
+          "date": "2021-09",
+          "strategy": "demo_original",
+          "return": 0.06023183354134036,
+          "complete": true
+        },
+        {
+          "date": "2021-10",
+          "strategy": "demo_original",
+          "return": 0.01608939258623184,
+          "complete": true
+        },
+        {
+          "date": "2021-11",
+          "strategy": "demo_original",
+          "return": -0.007153693744917731,
+          "complete": true
+        },
+        {
+          "date": "2021-12",
+          "strategy": "demo_original",
+          "return": 0.030277885674891838,
+          "complete": true
+        },
+        {
+          "date": "2022-01",
+          "strategy": "demo_original",
+          "return": 0.006728276121628492,
+          "complete": true
+        },
+        {
+          "date": "2022-02",
+          "strategy": "demo_original",
+          "return": 0.03197386616098962,
+          "complete": true
+        },
+        {
+          "date": "2022-03",
+          "strategy": "demo_original",
+          "return": -0.10643158280114211,
+          "complete": true
+        },
+        {
+          "date": "2022-04",
+          "strategy": "demo_original",
+          "return": -0.040510077260231064,
+          "complete": true
+        },
+        {
+          "date": "2022-05",
+          "strategy": "demo_original",
+          "return": 0.05108750521581719,
+          "complete": true
+        },
+        {
+          "date": "2022-06",
+          "strategy": "demo_original",
+          "return": 0.04197231490906539,
+          "complete": true
+        },
+        {
+          "date": "2022-07",
+          "strategy": "demo_original",
+          "return": 0.050306760144462406,
+          "complete": true
+        },
+        {
+          "date": "2022-08",
+          "strategy": "demo_original",
+          "return": -0.0067750500894602494,
+          "complete": true
+        },
+        {
+          "date": "2022-09",
+          "strategy": "demo_original",
+          "return": 0.03438139727183802,
+          "complete": true
+        },
+        {
+          "date": "2022-10",
+          "strategy": "demo_original",
+          "return": -0.00903398858022254,
+          "complete": true
+        },
+        {
+          "date": "2022-11",
+          "strategy": "demo_original",
+          "return": 0.04967879554012017,
+          "complete": true
+        },
+        {
+          "date": "2022-12",
+          "strategy": "demo_original",
+          "return": -0.024258596895411315,
+          "complete": true
+        },
+        {
+          "date": "2023-01",
+          "strategy": "demo_original",
+          "return": -0.009448118811585388,
+          "complete": true
+        },
+        {
+          "date": "2023-02",
+          "strategy": "demo_original",
+          "return": 0.05390023316581389,
+          "complete": true
+        },
+        {
+          "date": "2023-03",
+          "strategy": "demo_original",
+          "return": 0.022332340919955132,
+          "complete": true
+        },
+        {
+          "date": "2023-04",
+          "strategy": "demo_original",
+          "return": 6.361972026268717e-05,
+          "complete": true
+        },
+        {
+          "date": "2023-05",
+          "strategy": "demo_original",
+          "return": 0.025003624817164168,
+          "complete": true
+        },
+        {
+          "date": "2023-06",
+          "strategy": "demo_original",
+          "return": -0.02998636518451915,
+          "complete": true
+        },
+        {
+          "date": "2023-07",
+          "strategy": "demo_original",
+          "return": -0.05737274483962239,
+          "complete": true
+        },
+        {
+          "date": "2023-08",
+          "strategy": "demo_original",
+          "return": -0.08367531047521527,
+          "complete": true
+        },
+        {
+          "date": "2023-09",
+          "strategy": "demo_original",
+          "return": -0.005259562028644334,
+          "complete": true
+        },
+        {
+          "date": "2023-10",
+          "strategy": "demo_original",
+          "return": 0.05416741167975742,
+          "complete": true
+        },
+        {
+          "date": "2023-11",
+          "strategy": "demo_original",
+          "return": -0.06315913402750715,
+          "complete": true
+        },
+        {
+          "date": "2023-12",
+          "strategy": "demo_original",
+          "return": 0.0889890647184283,
+          "complete": true
+        },
+        {
+          "date": "2024-01",
+          "strategy": "demo_original",
+          "return": 0.02884033252200327,
+          "complete": true
+        },
+        {
+          "date": "2024-02",
+          "strategy": "demo_original",
+          "return": -0.06667562371667238,
+          "complete": true
+        },
+        {
+          "date": "2024-03",
+          "strategy": "demo_original",
+          "return": 0.02765952630799807,
+          "complete": true
+        },
+        {
+          "date": "2024-04",
+          "strategy": "demo_original",
+          "return": 0.02525770577879857,
+          "complete": true
+        },
+        {
+          "date": "2024-05",
+          "strategy": "demo_original",
+          "return": -0.09502646867052346,
+          "complete": true
+        },
+        {
+          "date": "2024-06",
+          "strategy": "demo_original",
+          "return": 0.013741454096402483,
+          "complete": true
+        },
+        {
+          "date": "2024-07",
+          "strategy": "demo_original",
+          "return": -0.019484856132122648,
+          "complete": true
+        },
+        {
+          "date": "2024-08",
+          "strategy": "demo_original",
+          "return": 0.027635258802034445,
+          "complete": true
+        },
+        {
+          "date": "2024-09",
+          "strategy": "demo_original",
+          "return": -0.051987446957357214,
+          "complete": true
+        },
+        {
+          "date": "2024-10",
+          "strategy": "demo_original",
+          "return": 0.011591655667860572,
+          "complete": true
+        },
+        {
+          "date": "2024-11",
+          "strategy": "demo_original",
+          "return": -0.03239426726628691,
+          "complete": true
+        },
+        {
+          "date": "2024-12",
+          "strategy": "demo_original",
+          "return": -0.02973111194965231,
+          "complete": true
+        },
+        {
+          "date": "2025-01",
+          "strategy": "demo_original",
+          "return": 0.033563888043525385,
+          "complete": true
+        },
+        {
+          "date": "2025-02",
+          "strategy": "demo_original",
+          "return": -0.04442159375288533,
+          "complete": true
+        },
+        {
+          "date": "2025-03",
+          "strategy": "demo_original",
+          "return": 0.07323559547840436,
+          "complete": true
+        },
+        {
+          "date": "2025-04",
+          "strategy": "demo_original",
+          "return": 0.003911246273418714,
+          "complete": true
+        },
+        {
+          "date": "2025-05",
+          "strategy": "demo_original",
+          "return": -0.056059950106290495,
+          "complete": true
+        },
+        {
+          "date": "2025-06",
+          "strategy": "demo_original",
+          "return": -0.05338804473128299,
+          "complete": true
+        },
+        {
+          "date": "2025-07",
+          "strategy": "demo_original",
+          "return": 0.002762467507724216,
+          "complete": true
+        },
+        {
+          "date": "2025-08",
+          "strategy": "demo_original",
+          "return": -0.028097934250330907,
+          "complete": true
+        },
+        {
+          "date": "2025-09",
+          "strategy": "demo_original",
+          "return": 0.05518895163531314,
+          "complete": true
+        },
+        {
+          "date": "2025-10",
+          "strategy": "demo_original",
+          "return": 0.07006378762838354,
+          "complete": true
+        },
+        {
+          "date": "2025-11",
+          "strategy": "demo_original",
+          "return": 0.04421639532332522,
+          "complete": true
+        },
+        {
+          "date": "2025-12",
+          "strategy": "demo_original",
+          "return": -0.07820267937047637,
+          "complete": true
+        },
+        {
+          "date": "2026-01",
+          "strategy": "demo_original",
+          "return": -0.07079723283980333,
+          "complete": true
+        },
+        {
+          "date": "2026-02",
+          "strategy": "demo_original",
+          "return": -0.05546452573116755,
+          "complete": true
+        },
+        {
+          "date": "2026-03",
+          "strategy": "demo_original",
+          "return": 0.04251150272652452,
+          "complete": true
+        },
+        {
+          "date": "2026-04",
+          "strategy": "demo_original",
+          "return": -0.018064227717262925,
+          "complete": true
+        },
+        {
+          "date": "2026-05",
+          "strategy": "demo_original",
+          "return": 0.08184504152045997,
+          "complete": true
+        },
+        {
+          "date": "2026-06",
+          "strategy": "demo_original",
+          "return": 0.05894188377146179,
+          "complete": true
+        },
+        {
+          "date": "2026-07",
+          "strategy": "demo_original",
+          "return": 0.016649049427138046,
+          "complete": true
+        },
+        {
+          "date": "2026-08",
+          "strategy": "demo_original",
+          "return": -0.009854121746463478,
+          "complete": true
+        },
+        {
+          "date": "2026-09",
+          "strategy": "demo_original",
+          "return": 0.019288320409833658,
+          "complete": true
+        },
+        {
+          "date": "2026-10",
+          "strategy": "demo_original",
+          "return": 0.030371065545971264,
+          "complete": true
+        },
+        {
+          "date": "2020-11",
+          "strategy": "demo_variant",
+          "return": 0.05322401218403978,
+          "complete": true
+        },
+        {
+          "date": "2020-12",
+          "strategy": "demo_variant",
+          "return": 0.028619721600066143,
+          "complete": true
+        },
+        {
+          "date": "2021-01",
+          "strategy": "demo_variant",
+          "return": 0.020257095846432528,
+          "complete": true
+        },
+        {
+          "date": "2021-02",
+          "strategy": "demo_variant",
+          "return": -0.0005560082359269544,
+          "complete": true
+        },
+        {
+          "date": "2021-03",
+          "strategy": "demo_variant",
+          "return": -0.04777326322299668,
+          "complete": true
+        },
+        {
+          "date": "2021-04",
+          "strategy": "demo_variant",
+          "return": -0.003024342194092077,
+          "complete": true
+        },
+        {
+          "date": "2021-05",
+          "strategy": "demo_variant",
+          "return": 0.014200345674663273,
+          "complete": true
+        },
+        {
+          "date": "2021-06",
+          "strategy": "demo_variant",
+          "return": -0.014845956388283588,
+          "complete": true
+        },
+        {
+          "date": "2021-07",
+          "strategy": "demo_variant",
+          "return": 0.10202033274718761,
+          "complete": true
+        },
+        {
+          "date": "2021-08",
+          "strategy": "demo_variant",
+          "return": -0.04020043614772952,
+          "complete": true
+        },
+        {
+          "date": "2021-09",
+          "strategy": "demo_variant",
+          "return": 0.05998436692210526,
+          "complete": true
+        },
+        {
+          "date": "2021-10",
+          "strategy": "demo_variant",
+          "return": 0.015585726745040947,
+          "complete": true
+        },
+        {
+          "date": "2021-11",
+          "strategy": "demo_variant",
+          "return": -0.007615765029680723,
+          "complete": true
+        },
+        {
+          "date": "2021-12",
+          "strategy": "demo_variant",
+          "return": 0.03327591029701601,
+          "complete": true
+        },
+        {
+          "date": "2022-01",
+          "strategy": "demo_variant",
+          "return": 0.0040511703661432665,
+          "complete": true
+        },
+        {
+          "date": "2022-02",
+          "strategy": "demo_variant",
+          "return": 0.027753813389886233,
+          "complete": true
+        },
+        {
+          "date": "2022-03",
+          "strategy": "demo_variant",
+          "return": -0.10245419968200169,
+          "complete": true
+        },
+        {
+          "date": "2022-04",
+          "strategy": "demo_variant",
+          "return": -0.03937685215284,
+          "complete": true
+        },
+        {
+          "date": "2022-05",
+          "strategy": "demo_variant",
+          "return": 0.05187294228079792,
+          "complete": true
+        },
+        {
+          "date": "2022-06",
+          "strategy": "demo_variant",
+          "return": 0.042175652141551244,
+          "complete": true
+        },
+        {
+          "date": "2022-07",
+          "strategy": "demo_variant",
+          "return": 0.04726837705268992,
+          "complete": true
+        },
+        {
+          "date": "2022-08",
+          "strategy": "demo_variant",
+          "return": -0.01102697007749839,
+          "complete": true
+        },
+        {
+          "date": "2022-09",
+          "strategy": "demo_variant",
+          "return": 0.037059701165428484,
+          "complete": true
+        },
+        {
+          "date": "2022-10",
+          "strategy": "demo_variant",
+          "return": -0.005772491244185608,
+          "complete": true
+        },
+        {
+          "date": "2022-11",
+          "strategy": "demo_variant",
+          "return": 0.049793612405827234,
+          "complete": true
+        },
+        {
+          "date": "2022-12",
+          "strategy": "demo_variant",
+          "return": -0.024515122216111008,
+          "complete": true
+        },
+        {
+          "date": "2023-01",
+          "strategy": "demo_variant",
+          "return": -0.014432351137065251,
+          "complete": true
+        },
+        {
+          "date": "2023-02",
+          "strategy": "demo_variant",
+          "return": 0.04933212033068701,
+          "complete": true
+        },
+        {
+          "date": "2023-03",
+          "strategy": "demo_variant",
+          "return": 0.020046103825123535,
+          "complete": true
+        },
+        {
+          "date": "2023-04",
+          "strategy": "demo_variant",
+          "return": 0.00033167877813292145,
+          "complete": true
+        },
+        {
+          "date": "2023-05",
+          "strategy": "demo_variant",
+          "return": 0.027639567643026743,
+          "complete": true
+        },
+        {
+          "date": "2023-06",
+          "strategy": "demo_variant",
+          "return": -0.027257292513356138,
+          "complete": true
+        },
+        {
+          "date": "2023-07",
+          "strategy": "demo_variant",
+          "return": -0.05689776071735238,
+          "complete": true
+        },
+        {
+          "date": "2023-08",
+          "strategy": "demo_variant",
+          "return": -0.07892586533665717,
+          "complete": true
+        },
+        {
+          "date": "2023-09",
+          "strategy": "demo_variant",
+          "return": -0.00681175177210068,
+          "complete": true
+        },
+        {
+          "date": "2023-10",
+          "strategy": "demo_variant",
+          "return": 0.05581367953831591,
+          "complete": true
+        },
+        {
+          "date": "2023-11",
+          "strategy": "demo_variant",
+          "return": -0.06270952277187644,
+          "complete": true
+        },
+        {
+          "date": "2023-12",
+          "strategy": "demo_variant",
+          "return": 0.08721519250031183,
+          "complete": true
+        },
+        {
+          "date": "2024-01",
+          "strategy": "demo_variant",
+          "return": 0.02914582448498774,
+          "complete": true
+        },
+        {
+          "date": "2024-02",
+          "strategy": "demo_variant",
+          "return": -0.06715168610000116,
+          "complete": true
+        },
+        {
+          "date": "2024-03",
+          "strategy": "demo_variant",
+          "return": 0.021931458808006947,
+          "complete": true
+        },
+        {
+          "date": "2024-04",
+          "strategy": "demo_variant",
+          "return": 0.026516373229514507,
+          "complete": true
+        },
+        {
+          "date": "2024-05",
+          "strategy": "demo_variant",
+          "return": -0.09559659607552605,
+          "complete": true
+        },
+        {
+          "date": "2024-06",
+          "strategy": "demo_variant",
+          "return": 0.01955386814784639,
+          "complete": true
+        },
+        {
+          "date": "2024-07",
+          "strategy": "demo_variant",
+          "return": -0.014933623558062933,
+          "complete": true
+        },
+        {
+          "date": "2024-08",
+          "strategy": "demo_variant",
+          "return": 0.02482715760512964,
+          "complete": true
+        },
+        {
+          "date": "2024-09",
+          "strategy": "demo_variant",
+          "return": -0.050386054317807134,
+          "complete": true
+        },
+        {
+          "date": "2024-10",
+          "strategy": "demo_variant",
+          "return": 0.01753319044814728,
+          "complete": true
+        },
+        {
+          "date": "2024-11",
+          "strategy": "demo_variant",
+          "return": -0.035384997008337915,
+          "complete": true
+        },
+        {
+          "date": "2024-12",
+          "strategy": "demo_variant",
+          "return": -0.03211848420700521,
+          "complete": true
+        },
+        {
+          "date": "2025-01",
+          "strategy": "demo_variant",
+          "return": 0.03938970943671703,
+          "complete": true
+        },
+        {
+          "date": "2025-02",
+          "strategy": "demo_variant",
+          "return": -0.047229739366819706,
+          "complete": true
+        },
+        {
+          "date": "2025-03",
+          "strategy": "demo_variant",
+          "return": 0.07657451641748712,
+          "complete": true
+        },
+        {
+          "date": "2025-04",
+          "strategy": "demo_variant",
+          "return": 0.0003980813370505808,
+          "complete": true
+        },
+        {
+          "date": "2025-05",
+          "strategy": "demo_variant",
+          "return": -0.05353345462768646,
+          "complete": true
+        },
+        {
+          "date": "2025-06",
+          "strategy": "demo_variant",
+          "return": -0.0558621143656804,
+          "complete": true
+        },
+        {
+          "date": "2025-07",
+          "strategy": "demo_variant",
+          "return": 0.0011666417600754674,
+          "complete": true
+        },
+        {
+          "date": "2025-08",
+          "strategy": "demo_variant",
+          "return": -0.028571988627551195,
+          "complete": true
+        },
+        {
+          "date": "2025-09",
+          "strategy": "demo_variant",
+          "return": 0.056734555669019075,
+          "complete": true
+        },
+        {
+          "date": "2025-10",
+          "strategy": "demo_variant",
+          "return": 0.07102004414081543,
+          "complete": true
+        },
+        {
+          "date": "2025-11",
+          "strategy": "demo_variant",
+          "return": 0.04684980464894717,
+          "complete": true
+        },
+        {
+          "date": "2025-12",
+          "strategy": "demo_variant",
+          "return": -0.08153864796801118,
+          "complete": true
+        },
+        {
+          "date": "2026-01",
+          "strategy": "demo_variant",
+          "return": -0.06984309328799712,
+          "complete": true
+        },
+        {
+          "date": "2026-02",
+          "strategy": "demo_variant",
+          "return": -0.05910327946873134,
+          "complete": true
+        },
+        {
+          "date": "2026-03",
+          "strategy": "demo_variant",
+          "return": 0.04967939314874809,
+          "complete": true
+        },
+        {
+          "date": "2026-04",
+          "strategy": "demo_variant",
+          "return": -0.017668715404140594,
+          "complete": true
+        },
+        {
+          "date": "2026-05",
+          "strategy": "demo_variant",
+          "return": 0.08130025155315551,
+          "complete": true
+        },
+        {
+          "date": "2026-06",
+          "strategy": "demo_variant",
+          "return": 0.05902288297046316,
+          "complete": true
+        },
+        {
+          "date": "2026-07",
+          "strategy": "demo_variant",
+          "return": 0.01804416173709225,
+          "complete": true
+        },
+        {
+          "date": "2026-08",
+          "strategy": "demo_variant",
+          "return": -0.014556215459814148,
+          "complete": true
+        },
+        {
+          "date": "2026-09",
+          "strategy": "demo_variant",
+          "return": 0.0190723878042978,
+          "complete": true
+        },
+        {
+          "date": "2026-10",
+          "strategy": "demo_variant",
+          "return": 0.028507987228897223,
+          "complete": true
+        },
+        {
+          "date": "2020-11",
+          "strategy": "demo_small",
+          "return": 0.11917476850856634,
+          "complete": true
+        },
+        {
+          "date": "2020-12",
+          "strategy": "demo_small",
+          "return": 0.07932219391506214,
+          "complete": true
+        },
+        {
+          "date": "2021-01",
+          "strategy": "demo_small",
+          "return": 0.02237369672210357,
+          "complete": true
+        },
+        {
+          "date": "2021-02",
+          "strategy": "demo_small",
+          "return": 0.032979122267694866,
+          "complete": true
+        },
+        {
+          "date": "2021-03",
+          "strategy": "demo_small",
+          "return": -0.027133413948709835,
+          "complete": true
+        },
+        {
+          "date": "2021-04",
+          "strategy": "demo_small",
+          "return": -0.0037711634715122625,
+          "complete": true
+        },
+        {
+          "date": "2021-05",
+          "strategy": "demo_small",
+          "return": 0.03248272659742039,
+          "complete": true
+        },
+        {
+          "date": "2021-06",
+          "strategy": "demo_small",
+          "return": -0.06383534931779473,
+          "complete": true
+        },
+        {
+          "date": "2021-07",
+          "strategy": "demo_small",
+          "return": 0.13208878185262835,
+          "complete": true
+        },
+        {
+          "date": "2021-08",
+          "strategy": "demo_small",
+          "return": 0.02130378092408623,
+          "complete": true
+        },
+        {
+          "date": "2021-09",
+          "strategy": "demo_small",
+          "return": 0.08277966079618103,
+          "complete": true
+        },
+        {
+          "date": "2021-10",
+          "strategy": "demo_small",
+          "return": -0.025534886356095198,
+          "complete": true
+        },
+        {
+          "date": "2021-11",
+          "strategy": "demo_small",
+          "return": -0.03487382991831537,
+          "complete": true
+        },
+        {
+          "date": "2021-12",
+          "strategy": "demo_small",
+          "return": -0.010167478570387278,
+          "complete": true
+        },
+        {
+          "date": "2022-01",
+          "strategy": "demo_small",
+          "return": -0.02927992880522509,
+          "complete": true
+        },
+        {
+          "date": "2022-02",
+          "strategy": "demo_small",
+          "return": 0.08812032184517424,
+          "complete": true
+        },
+        {
+          "date": "2022-03",
+          "strategy": "demo_small",
+          "return": -0.09092029974393546,
+          "complete": true
+        },
+        {
+          "date": "2022-04",
+          "strategy": "demo_small",
+          "return": -0.09861515100342341,
+          "complete": true
+        },
+        {
+          "date": "2022-05",
+          "strategy": "demo_small",
+          "return": 0.14057995146986002,
+          "complete": true
+        },
+        {
+          "date": "2022-06",
+          "strategy": "demo_small",
+          "return": -0.01930453468542265,
+          "complete": true
+        },
+        {
+          "date": "2022-07",
+          "strategy": "demo_small",
+          "return": 0.07226852591991809,
+          "complete": true
+        },
+        {
+          "date": "2022-08",
+          "strategy": "demo_small",
+          "return": 0.004174330246381221,
+          "complete": true
+        },
+        {
+          "date": "2022-09",
+          "strategy": "demo_small",
+          "return": -0.0003928557430515219,
+          "complete": true
+        },
+        {
+          "date": "2022-10",
+          "strategy": "demo_small",
+          "return": 0.04197464570162995,
+          "complete": true
+        },
+        {
+          "date": "2022-11",
+          "strategy": "demo_small",
+          "return": 0.05638623190203684,
+          "complete": true
+        },
+        {
+          "date": "2022-12",
+          "strategy": "demo_small",
+          "return": -0.03833784894976638,
+          "complete": true
+        },
+        {
+          "date": "2023-01",
+          "strategy": "demo_small",
+          "return": -0.020357724531145076,
+          "complete": true
+        },
+        {
+          "date": "2023-02",
+          "strategy": "demo_small",
+          "return": -0.016093215603557247,
+          "complete": true
+        },
+        {
+          "date": "2023-03",
+          "strategy": "demo_small",
+          "return": -0.024341188430205326,
+          "complete": true
+        },
+        {
+          "date": "2023-04",
+          "strategy": "demo_small",
+          "return": 0.01195942684943374,
+          "complete": true
+        },
+        {
+          "date": "2023-05",
+          "strategy": "demo_small",
+          "return": -0.017564169254816867,
+          "complete": true
+        },
+        {
+          "date": "2023-06",
+          "strategy": "demo_small",
+          "return": -0.006547928469294203,
+          "complete": true
+        },
+        {
+          "date": "2023-07",
+          "strategy": "demo_small",
+          "return": -0.018614344821834404,
+          "complete": true
+        },
+        {
+          "date": "2023-08",
+          "strategy": "demo_small",
+          "return": -0.16681164402282006,
+          "complete": true
+        },
+        {
+          "date": "2023-09",
+          "strategy": "demo_small",
+          "return": 0.01065617407421908,
+          "complete": true
+        },
+        {
+          "date": "2023-10",
+          "strategy": "demo_small",
+          "return": -0.032535814228591066,
+          "complete": true
+        },
+        {
+          "date": "2023-11",
+          "strategy": "demo_small",
+          "return": -0.0291483397348499,
+          "complete": true
+        },
+        {
+          "date": "2023-12",
+          "strategy": "demo_small",
+          "return": 0.05122572719267876,
+          "complete": true
+        },
+        {
+          "date": "2024-01",
+          "strategy": "demo_small",
+          "return": 0.05355233542911422,
+          "complete": true
+        },
+        {
+          "date": "2024-02",
+          "strategy": "demo_small",
+          "return": -0.09203858464207677,
+          "complete": true
+        },
+        {
+          "date": "2024-03",
+          "strategy": "demo_small",
+          "return": 0.05506689729111269,
+          "complete": true
+        },
+        {
+          "date": "2024-04",
+          "strategy": "demo_small",
+          "return": -0.06220321472761357,
+          "complete": true
+        },
+        {
+          "date": "2024-05",
+          "strategy": "demo_small",
+          "return": -0.0775901692995546,
+          "complete": true
+        },
+        {
+          "date": "2024-06",
+          "strategy": "demo_small",
+          "return": 0.03684804865717801,
+          "complete": true
+        },
+        {
+          "date": "2024-07",
+          "strategy": "demo_small",
+          "return": -0.013604407313051141,
+          "complete": true
+        },
+        {
+          "date": "2024-08",
+          "strategy": "demo_small",
+          "return": 0.02471074747531517,
+          "complete": true
+        },
+        {
+          "date": "2024-09",
+          "strategy": "demo_small",
+          "return": 0.03772688164882884,
+          "complete": true
+        },
+        {
+          "date": "2024-10",
+          "strategy": "demo_small",
+          "return": 0.10343320721372155,
+          "complete": true
+        },
+        {
+          "date": "2024-11",
+          "strategy": "demo_small",
+          "return": -0.072199659953616,
+          "complete": true
+        },
+        {
+          "date": "2024-12",
+          "strategy": "demo_small",
+          "return": -0.05752172008498219,
+          "complete": true
+        },
+        {
+          "date": "2025-01",
+          "strategy": "demo_small",
+          "return": 0.03436889219463108,
+          "complete": true
+        },
+        {
+          "date": "2025-02",
+          "strategy": "demo_small",
+          "return": -0.05390089527006559,
+          "complete": true
+        },
+        {
+          "date": "2025-03",
+          "strategy": "demo_small",
+          "return": 0.006590822286757261,
+          "complete": true
+        },
+        {
+          "date": "2025-04",
+          "strategy": "demo_small",
+          "return": 0.017043157853822755,
+          "complete": true
+        },
+        {
+          "date": "2025-05",
+          "strategy": "demo_small",
+          "return": -0.1262109772506751,
+          "complete": true
+        },
+        {
+          "date": "2025-06",
+          "strategy": "demo_small",
+          "return": -0.053656823430352725,
+          "complete": true
+        },
+        {
+          "date": "2025-07",
+          "strategy": "demo_small",
+          "return": -0.03406121626494356,
+          "complete": true
+        },
+        {
+          "date": "2025-08",
+          "strategy": "demo_small",
+          "return": -0.08692128309164758,
+          "complete": true
+        },
+        {
+          "date": "2025-09",
+          "strategy": "demo_small",
+          "return": 0.012609289216498776,
+          "complete": true
+        },
+        {
+          "date": "2025-10",
+          "strategy": "demo_small",
+          "return": 0.12741378004786813,
+          "complete": true
+        },
+        {
+          "date": "2025-11",
+          "strategy": "demo_small",
+          "return": 0.06636690655043094,
+          "complete": true
+        },
+        {
+          "date": "2025-12",
+          "strategy": "demo_small",
+          "return": -0.0290855560357971,
+          "complete": true
+        },
+        {
+          "date": "2026-01",
+          "strategy": "demo_small",
+          "return": -0.0986087902033153,
+          "complete": true
+        },
+        {
+          "date": "2026-02",
+          "strategy": "demo_small",
+          "return": -0.0823392570973577,
+          "complete": true
+        },
+        {
+          "date": "2026-03",
+          "strategy": "demo_small",
+          "return": 0.07765499695401921,
+          "complete": true
+        },
+        {
+          "date": "2026-04",
+          "strategy": "demo_small",
+          "return": -0.06716007046537123,
+          "complete": true
+        },
+        {
+          "date": "2026-05",
+          "strategy": "demo_small",
+          "return": 0.11325515257362918,
+          "complete": true
+        },
+        {
+          "date": "2026-06",
+          "strategy": "demo_small",
+          "return": 0.07751347869645017,
+          "complete": true
+        },
+        {
+          "date": "2026-07",
+          "strategy": "demo_small",
+          "return": 0.00398085402694327,
+          "complete": true
+        },
+        {
+          "date": "2026-08",
+          "strategy": "demo_small",
+          "return": -0.0384983069793483,
+          "complete": true
+        },
+        {
+          "date": "2026-09",
+          "strategy": "demo_small",
+          "return": 0.05929173878431696,
+          "complete": true
+        },
+        {
+          "date": "2026-10",
+          "strategy": "demo_small",
+          "return": 0.0034820685580764406,
+          "complete": true
+        },
+        {
+          "date": "2020-11",
+          "strategy": "demo_benchmark",
+          "return": 0.03901694936184659,
+          "complete": true
+        },
+        {
+          "date": "2020-12",
+          "strategy": "demo_benchmark",
+          "return": 0.01612246396667505,
+          "complete": true
+        },
+        {
+          "date": "2021-01",
+          "strategy": "demo_benchmark",
+          "return": 0.03627926049845146,
+          "complete": true
+        },
+        {
+          "date": "2021-02",
+          "strategy": "demo_benchmark",
+          "return": -0.0030776163922010082,
+          "complete": true
+        },
+        {
+          "date": "2021-03",
+          "strategy": "demo_benchmark",
+          "return": -0.059694981152972164,
+          "complete": true
+        },
+        {
+          "date": "2021-04",
+          "strategy": "demo_benchmark",
+          "return": -0.036031354911659555,
+          "complete": true
+        },
+        {
+          "date": "2021-05",
+          "strategy": "demo_benchmark",
+          "return": 0.03016704937981567,
+          "complete": true
+        },
+        {
+          "date": "2021-06",
+          "strategy": "demo_benchmark",
+          "return": -0.017748910280377218,
+          "complete": true
+        },
+        {
+          "date": "2021-07",
+          "strategy": "demo_benchmark",
+          "return": 0.06195921634361788,
+          "complete": true
+        },
+        {
+          "date": "2021-08",
+          "strategy": "demo_benchmark",
+          "return": -0.029727350961730712,
+          "complete": true
+        },
+        {
+          "date": "2021-09",
+          "strategy": "demo_benchmark",
+          "return": 0.047760665727802014,
+          "complete": true
+        },
+        {
+          "date": "2021-10",
+          "strategy": "demo_benchmark",
+          "return": 0.01519742548019983,
+          "complete": true
+        },
+        {
+          "date": "2021-11",
+          "strategy": "demo_benchmark",
+          "return": -0.0037994284724483522,
+          "complete": true
+        },
+        {
+          "date": "2021-12",
+          "strategy": "demo_benchmark",
+          "return": 0.04624900743653675,
+          "complete": true
+        },
+        {
+          "date": "2022-01",
+          "strategy": "demo_benchmark",
+          "return": 0.0020793295315208802,
+          "complete": true
+        },
+        {
+          "date": "2022-02",
+          "strategy": "demo_benchmark",
+          "return": 0.034477545026560114,
+          "complete": true
+        },
+        {
+          "date": "2022-03",
+          "strategy": "demo_benchmark",
+          "return": -0.08967473581342694,
+          "complete": true
+        },
+        {
+          "date": "2022-04",
+          "strategy": "demo_benchmark",
+          "return": -0.05036174633685611,
+          "complete": true
+        },
+        {
+          "date": "2022-05",
+          "strategy": "demo_benchmark",
+          "return": 0.02449653465672259,
+          "complete": true
+        },
+        {
+          "date": "2022-06",
+          "strategy": "demo_benchmark",
+          "return": 0.08184222625109465,
+          "complete": true
+        },
+        {
+          "date": "2022-07",
+          "strategy": "demo_benchmark",
+          "return": 0.02415396956045207,
+          "complete": true
+        },
+        {
+          "date": "2022-08",
+          "strategy": "demo_benchmark",
+          "return": 0.007327590318573472,
+          "complete": true
+        },
+        {
+          "date": "2022-09",
+          "strategy": "demo_benchmark",
+          "return": 0.03562564611419953,
+          "complete": true
+        },
+        {
+          "date": "2022-10",
+          "strategy": "demo_benchmark",
+          "return": -0.010240881480265739,
+          "complete": true
+        },
+        {
+          "date": "2022-11",
+          "strategy": "demo_benchmark",
+          "return": 0.05732584851945809,
+          "complete": true
+        },
+        {
+          "date": "2022-12",
+          "strategy": "demo_benchmark",
+          "return": -0.034358746274928256,
+          "complete": true
+        },
+        {
+          "date": "2023-01",
+          "strategy": "demo_benchmark",
+          "return": -0.011199022665064588,
+          "complete": true
+        },
+        {
+          "date": "2023-02",
+          "strategy": "demo_benchmark",
+          "return": 0.055191086213229844,
+          "complete": true
+        },
+        {
+          "date": "2023-03",
+          "strategy": "demo_benchmark",
+          "return": 0.010445797498671095,
+          "complete": true
+        },
+        {
+          "date": "2023-04",
+          "strategy": "demo_benchmark",
+          "return": -0.016638759537652974,
+          "complete": true
+        },
+        {
+          "date": "2023-05",
+          "strategy": "demo_benchmark",
+          "return": 0.010531257322360162,
+          "complete": true
+        },
+        {
+          "date": "2023-06",
+          "strategy": "demo_benchmark",
+          "return": -0.03358417398576313,
+          "complete": true
+        },
+        {
+          "date": "2023-07",
+          "strategy": "demo_benchmark",
+          "return": -0.07262435096361171,
+          "complete": true
+        },
+        {
+          "date": "2023-08",
+          "strategy": "demo_benchmark",
+          "return": -0.06382121480987692,
+          "complete": true
+        },
+        {
+          "date": "2023-09",
+          "strategy": "demo_benchmark",
+          "return": -0.03409829710739935,
+          "complete": true
+        },
+        {
+          "date": "2023-10",
+          "strategy": "demo_benchmark",
+          "return": 0.06446342823925713,
+          "complete": true
+        },
+        {
+          "date": "2023-11",
+          "strategy": "demo_benchmark",
+          "return": -0.06490892380898233,
+          "complete": true
+        },
+        {
+          "date": "2023-12",
+          "strategy": "demo_benchmark",
+          "return": 0.058244520316903546,
+          "complete": true
+        },
+        {
+          "date": "2024-01",
+          "strategy": "demo_benchmark",
+          "return": 0.0008634408703958843,
+          "complete": true
+        },
+        {
+          "date": "2024-02",
+          "strategy": "demo_benchmark",
+          "return": -0.03683294878759321,
+          "complete": true
+        },
+        {
+          "date": "2024-03",
+          "strategy": "demo_benchmark",
+          "return": 0.017081575588777497,
+          "complete": true
+        },
+        {
+          "date": "2024-04",
+          "strategy": "demo_benchmark",
+          "return": 0.05809827787621461,
+          "complete": true
+        },
+        {
+          "date": "2024-05",
+          "strategy": "demo_benchmark",
+          "return": -0.08749325263767929,
+          "complete": true
+        },
+        {
+          "date": "2024-06",
+          "strategy": "demo_benchmark",
+          "return": 0.04250320635271591,
+          "complete": true
+        },
+        {
+          "date": "2024-07",
+          "strategy": "demo_benchmark",
+          "return": -0.021221240906063855,
+          "complete": true
+        },
+        {
+          "date": "2024-08",
+          "strategy": "demo_benchmark",
+          "return": 0.035991418558422215,
+          "complete": true
+        },
+        {
+          "date": "2024-09",
+          "strategy": "demo_benchmark",
+          "return": -0.05801246453939112,
+          "complete": true
+        },
+        {
+          "date": "2024-10",
+          "strategy": "demo_benchmark",
+          "return": -0.010634434338465752,
+          "complete": true
+        },
+        {
+          "date": "2024-11",
+          "strategy": "demo_benchmark",
+          "return": -0.03778032143684102,
+          "complete": true
+        },
+        {
+          "date": "2024-12",
+          "strategy": "demo_benchmark",
+          "return": -0.03382740808556292,
+          "complete": true
+        },
+        {
+          "date": "2025-01",
+          "strategy": "demo_benchmark",
+          "return": 0.021227697660764454,
+          "complete": true
+        },
+        {
+          "date": "2025-02",
+          "strategy": "demo_benchmark",
+          "return": -0.014997175879323877,
+          "complete": true
+        },
+        {
+          "date": "2025-03",
+          "strategy": "demo_benchmark",
+          "return": 0.0885652802386162,
+          "complete": true
+        },
+        {
+          "date": "2025-04",
+          "strategy": "demo_benchmark",
+          "return": -0.02166628886894912,
+          "complete": true
+        },
+        {
+          "date": "2025-05",
+          "strategy": "demo_benchmark",
+          "return": -0.03391836021389954,
+          "complete": true
+        },
+        {
+          "date": "2025-06",
+          "strategy": "demo_benchmark",
+          "return": -0.029777498582217753,
+          "complete": true
+        },
+        {
+          "date": "2025-07",
+          "strategy": "demo_benchmark",
+          "return": 0.026877528405641088,
+          "complete": true
+        },
+        {
+          "date": "2025-08",
+          "strategy": "demo_benchmark",
+          "return": 0.006153080358756382,
+          "complete": true
+        },
+        {
+          "date": "2025-09",
+          "strategy": "demo_benchmark",
+          "return": 0.04431259756731434,
+          "complete": true
+        },
+        {
+          "date": "2025-10",
+          "strategy": "demo_benchmark",
+          "return": 0.040070530230538026,
+          "complete": true
+        },
+        {
+          "date": "2025-11",
+          "strategy": "demo_benchmark",
+          "return": 0.06721656573512032,
+          "complete": true
+        },
+        {
+          "date": "2025-12",
+          "strategy": "demo_benchmark",
+          "return": -0.10571789680022008,
+          "complete": true
+        },
+        {
+          "date": "2026-01",
+          "strategy": "demo_benchmark",
+          "return": -0.06486897099561593,
+          "complete": true
+        },
+        {
+          "date": "2026-02",
+          "strategy": "demo_benchmark",
+          "return": -0.06400808263373328,
+          "complete": true
+        },
+        {
+          "date": "2026-03",
+          "strategy": "demo_benchmark",
+          "return": 0.053227859699765345,
+          "complete": true
+        },
+        {
+          "date": "2026-04",
+          "strategy": "demo_benchmark",
+          "return": -0.012619784802648323,
+          "complete": true
+        },
+        {
+          "date": "2026-05",
+          "strategy": "demo_benchmark",
+          "return": 0.049881872432679594,
+          "complete": true
+        },
+        {
+          "date": "2026-06",
+          "strategy": "demo_benchmark",
+          "return": 0.04061044481742924,
+          "complete": true
+        },
+        {
+          "date": "2026-07",
+          "strategy": "demo_benchmark",
+          "return": -0.0006661661227210882,
+          "complete": true
+        },
+        {
+          "date": "2026-08",
+          "strategy": "demo_benchmark",
+          "return": -0.0319918695147474,
+          "complete": true
+        },
+        {
+          "date": "2026-09",
+          "strategy": "demo_benchmark",
+          "return": 0.005086465776705167,
+          "complete": true
+        },
+        {
+          "date": "2026-10",
+          "strategy": "demo_benchmark",
+          "return": 0.04996605790707387,
+          "complete": true
+        }
+      ],
+      "defaults": {
+        "strategy": "demo_variant",
+        "benchmark": "demo_original",
+        "mode": "difference"
+      }
+    }
+  ]
+}

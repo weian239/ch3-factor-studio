@@ -1,0 +1,11 @@
+{
+  "kind": "synthetic",
+  "seed": 20261205,
+  "generator": "scripts/generate_demo.py",
+  "notice": "No commercial prices, private research results, or third-party factor datasets are redistributed.",
+  "files": {
+    "demo.json": "9c445c68362c1b6501e7edb11578361be7fb8314c9c35b93e6bde9713bb3727e",
+    "factors.csv": "6624e9022cfcd5a461cc14cac25732f1572c15bb96d71e97b8a1d69fa69ae381",
+    "strategy_example.csv": "b16ff508d1e7d57f1bf7db06690d55a7b50c2780626b07fe6d3cce65214bb12a"
+  }
+}

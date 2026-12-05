@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+workspace/
+build/
+dist/
+release/
+qa/
+*.spec
+.env
+.env.*
+service.pid
+qa-*.json
+smoke*.json
+frozen-smoke.json

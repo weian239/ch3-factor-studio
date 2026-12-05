@@ -1,0 +1,16 @@
+"use strict";
+const factorDialog=document.createElement('dialog');factorDialog.id='factor-dialog';
+factorDialog.innerHTML=`<div class="dialog-header"><div><h2>导入你有权使用的因子数据</h2><p>月频CSV至少包含日期、MKT、SMB、VMG、rf。MKT应已减无风险利率，四项收益使用同一单位。</p></div><button class="close-btn" id="factor-close" aria-label="关闭因子导入">×</button></div>
+<label>因子CSV文件<input type="file" id="factor-file" accept=".csv,.txt"></label><div id="factor-mapping" class="hidden"><div class="mapping-grid">${['date','MKT','SMB','VMG','rf'].map(f=>`<label>${f}列<select id="factor-map-${f}"></select></label>`).join('')}<label>收益单位<select id="factor-unit"><option value="decimal">小数（0.01=1%）</option><option value="percent">百分数（1=1%）</option></select></label></div><label class="ai-config-field">来源说明<input id="factor-source" maxlength="160" placeholder="例如：自有授权数据，导出日期及版本"></label><p class="helper">导入后保存在本机workspace。软件只检查格式，不确认数据真实性。请随后导入对应策略收益；合成策略不能搭配用户因子计算。</p><button class="btn primary" id="factor-import">验证并使用该因子</button></div><div id="factor-error" class="error hidden" role="alert"></div>`;
+document.body.append(factorDialog);
+let factorText='';
+window.refreshFactors=async()=>{try{const r=await fetch('/api/factors/status');if(!r.ok)throw Error('因子状态未加载');const f=await r.json();
+ $('factor-name').textContent=f.kind==='synthetic'?'合成演示数据 · 不代表真实市场':'用户导入因子 · 请自行确认来源';
+ $('factor-description').textContent=f.name+' · '+f.start+'至'+f.end+' · '+f.months+'个月 · SHA-256 '+f.sha256.slice(0,12)+(f.kind==='synthetic'?'。真实研究请导入因子及策略收益。':'。软件不认证为官方CH-3。');
+ }catch(e){$('factor-name').textContent=e.message;}};
+$('factor-open').onclick=()=>{$('factor-error').classList.add('hidden');factorDialog.showModal();};
+$('factor-close').onclick=()=>factorDialog.close();
+$('factor-file').onchange=async()=>{try{const file=$('factor-file').files[0];if(!file)return;if(file.size>10_000_000)throw Error('文件超过10MB');const raw=await file.arrayBuffer();factorText=new TextDecoder('utf-8').decode(raw);if(factorText.includes('\ufffd'))factorText=new TextDecoder('gb18030').decode(raw);const preview=await request('/api/preview',{text:factorText});for(const f of ['date','MKT','SMB','VMG','rf'])options('factor-map-'+f,preview.columns.map(c=>[c,c]),preview.columns.find(c=>c.toLowerCase()===f.toLowerCase())||preview.columns[0]);$('factor-source').value=file.name;$('factor-mapping').classList.remove('hidden');$('factor-error').classList.add('hidden');}catch(e){$('factor-error').textContent=e.message;$('factor-error').classList.remove('hidden');}};
+$('factor-import').onclick=async()=>{const button=$('factor-import');button.disabled=true;try{await request('/api/factors/import',{text:factorText,mapping:Object.fromEntries(['date','MKT','SMB','VMG','rf'].map(f=>[f,$('factor-map-'+f).value])),unit:$('factor-unit').value,name:$('factor-source').value});factorDialog.close();await refreshFactors();run();}catch(e){$('factor-error').textContent=e.message;$('factor-error').classList.remove('hidden');}finally{button.disabled=false;}};
+$('factor-restore').onclick=async()=>{try{await request('/api/factors/restore',{});await refreshFactors();options('dataset',state.demo.datasets.map(d=>[d.id,d.name]),'synthetic-demo');useDataset('synthetic-demo');}catch(e){$('error').textContent=e.message;$('error').classList.remove('hidden');}};
+refreshFactors();
