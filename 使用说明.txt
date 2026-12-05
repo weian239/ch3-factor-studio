@@ -1,13 +1,13 @@
-CH3 Factor Studio 1.0.0 — Windows免安装版
+CH3 Factor Studio 1.1.0 — Windows独立桌面版
 
 1. 完整解压ZIP，保留CH3FactorStudio.exe旁边的_internal目录。
-2. 双击CH3FactorStudio.exe。桌面窗口会显示本机服务地址，浏览器自动打开。
+2. 双击CH3FactorStudio.exe。完整分析界面直接在软件窗口中打开。
 3. 内置所有数据都是合成演示，不代表真实市场或投资业绩。
 4. 真实研究：先导入你有权使用的因子CSV，再导入策略收益/净值CSV。
 5. 选择策略自身、相对基准或新版减原版，运行归因。
 6. AI研究助手：本机证据诊断无需密钥；DeepSeek评审需在模型设置填写自己的密钥。
-7. 关闭桌面窗口或点击“关闭软件”，停止本机服务。
+7. 关闭软件窗口即可退出；本版本不启动网页服务、不打开浏览器。
 
-工作文件在软件旁边workspace目录。密钥仅保存在服务内存。
+工作文件在软件旁边workspace目录。密钥仅保存在程序内存。
 完整方法、数据格式和边界见README.md。
 源码与更新：https://github.com/weian239/ch3-factor-studio

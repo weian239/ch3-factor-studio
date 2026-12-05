@@ -2,17 +2,21 @@
 
 [![Tests](https://github.com/weian239/ch3-factor-studio/actions/workflows/tests.yml/badge.svg)](https://github.com/weian239/ch3-factor-studio/actions/workflows/tests.yml)
 
-用于解释量化策略收益、比较规则改动及设计后续实验的本机软件。提供 **Windows免安装启动器 + 浏览器分析界面 + Python源代码**。统计计算在本机完成，可选连接DeepSeek或其他兼容接口进行证据驱动的AI评审。
+用于解释量化策略收益、比较规则改动及设计后续实验的 **Windows独立桌面软件**。从1.1.0起，图表、表格、数据导入、情景分析及AI评审全部在原生软件窗口中完成，使用Qt Widgets与QPainter；**不打开浏览器、不启动本机网页服务，也不需要WebView2或Chromium**。统计计算在本机完成，可选连接DeepSeek或其他兼容接口进行证据驱动的AI评审。
 
 **内置数据全部为合成演示，不是真实市场、真实回测或投资业绩。** 公开仓库和发行包不包含商业行情、私人研究结果、第三方CH-3因子文件或API密钥。真实研究请导入你有权使用的策略收益与因子数据。
 
 ## 下载与运行
 
-从 [Releases](https://github.com/weian239/ch3-factor-studio/releases) 下载 `CH3FactorStudio-1.0.0-windows-x64.zip`，完整解压，双击文件夹内的 **`CH3FactorStudio.exe`**。无需另装Python；保留旁边的 `_internal` 文件夹。
+从 [Releases](https://github.com/weian239/ch3-factor-studio/releases) 下载 **`CH3FactorStudio-1.1.0-windows-x64.zip`**，完整解压，双击文件夹内的 **`CH3FactorStudio.exe`**。无需另装Python或浏览器；保留旁边的 `_internal` 文件夹。
 
-桌面控制窗口显示本机服务地址，并提供“打开研究台”和“关闭软件”。默认端口8768，被占用时桌面版自动选择空闲端口。关闭控制窗口会停止本软件服务。界面使用默认浏览器打开，未部署为公共网站。
+启动后直接出现完整分析主窗口。上方导入数据和选择归因条件，下方切换“收益归因、策略对照、滚动暴露、风险情景、AI研究助手”。关闭软件窗口即可退出。默认运行不占用HTTP服务端口。旧1.0.0为浏览器启动器，仍保留历史发行记录；请选择1.1.0或更新版本。
 
-支持Windows 10/11 x64。该发行包未进行商业代码签名，校验值见同一Release的 `SHA256SUMS.txt`。
+![原生桌面归因界面，数据均为合成演示](docs/native-overview.png)
+
+![原生AI研究助手，示例为本机证据诊断](docs/native-ai.png)
+
+发行目标为Windows x64，已在Windows 11测试。该发行包未进行商业代码签名，校验值见同一Release的 `SHA256SUMS.txt`。
 
 ## 可以做什么
 
@@ -26,7 +30,7 @@
 | 风险情景 | 用固定历史β估算假设因子涨跌的贡献 |
 | 本机证据诊断 | 无需密钥的规则诊断、情景提醒和实验卡草案 |
 | AI研究助手 | 结合目标、规则改动和计算证据进行模型评审 |
-| CSV导入与导出 | 月频/日频收益或净值；自有因子；HTML报告与CSV/JSON |
+| 原生文件导入与导出 | 月频/日频收益或净值；自有因子；HTML报告与CSV/JSON；不自动打开浏览器 |
 
 软件解释已经得到的收益；不自动修改选股代码、运行策略回测、优化权重或执行交易。因子暴露较高不会自动被判为策略较差。
 
@@ -66,7 +70,7 @@ date,strategy,return,benchmark_return
 
 “模型设置”默认DeepSeek官方基础地址 `https://api.deepseek.com`，模型 `deepseek-flash`。在本机页面填写自己的API密钥，保存后勾选发送分析摘要，再点击“请AI评审”。保存连接不表示密钥、余额或网络已经通过验证。也支持Chat Completions兼容接口及本机回环模型服务。
 
-密钥只在服务内存中保存，不写入项目、日志、浏览器存储或导出报告；重启需重新填写。可选启动环境变量 `DEEPSEEK_API_KEY`。AI会收到当前统计摘要、策略名称、研究目标、规则说明和问题，不会自动收到原始CSV、完整逐月收益序列或逐股行情。摘要也可能包含策略信息，页面明确显示目的地并要求勾选发送。接口可能计费。
+密钥只在本机进程内存中保存，不写入项目、日志或导出报告；退出软件后清空。可选启动环境变量 `DEEPSEEK_API_KEY`。AI会收到当前统计摘要、策略名称、研究目标、规则说明和问题，不会自动收到原始CSV、完整逐月收益序列或逐股行情。摘要也可能包含策略信息，窗口明确显示目的地并要求勾选发送。接口可能计费。
 
 本机回归是数值依据，大模型只解释摘要。证据引用和JSON结构会校验，数值由证据卡展示；语义正确性仍需复核。模型失败时保留本机诊断，切换分析条件后旧评审失效。默认暴露提醒线是可调产品设置，不是公认风险上限或自动降仓条件。
 
@@ -88,7 +92,7 @@ Y_t=\alpha+\beta_M MKT_t+\beta_S SMB_t+\beta_V VMG_t+\varepsilon_t.
 
 内置合成数据在 `data/`，由 `scripts/generate_demo.py`、固定随机种子生成，72个月覆盖2020-11至2026-10。`data/manifest.json`记录哈希和来源性质。
 
-可写文件保存在软件旁边的 `workspace/`：用户因子CSV、当前因子选择、服务日志。恢复演示只切换来源，不删除已导入因子。策略CSV在内存处理，刷新后清空。下载的报告包含输入收益，请自行保管。可使用 `--workspace <目录>` 或 `CH3_WORKSPACE` 指定可写目录。服务仅绑定127.0.0.1。
+可写文件保存在软件旁边的 `workspace/`：用户因子CSV、当前因子选择。恢复演示只切换来源，不删除已导入因子。策略CSV在内存处理，退出软件后清空。导出的报告包含输入收益，请自行保管。可使用 `--workspace <目录>` 或 `CH3_WORKSPACE` 指定可写目录。原生桌面程序不启动网页服务。
 
 ## 从源代码运行
 
@@ -100,13 +104,15 @@ python -m venv .venv
 .\.venv\Scripts\python.exe desktop.py
 ```
 
-浏览器服务模式（适用于不安装Tk的系统）：
+无窗口启动的自动检查（用于测试与打包验证，不是网页服务）：
 
 ```bash
-python desktop.py --headless --port 8768
+python desktop.py --self-test --self-test-output smoke.json --workspace workspace/smoke
 ```
 
-默认打开浏览器；自动化环境增加 `--no-browser`。Linux图形控制窗口需要系统Tk支持；Windows发行包已包含所需组件。
+该检查以离屏方式构造真实原生控件、计算归因、导出报告并保存五个页面图像，断言未启动浏览器或HTTP监听。Windows发行包已包含原生Qt组件。Linux持续集成使用离屏模式测试，尚未发布Linux桌面安装包。
+
+源码保留 `server.py` 与 `static/` 供旧版网页开发兼容使用；桌面入口不调用它们，1.1.0的Windows包也不附带网页界面资产。
 
 ## 测试和打包
 
@@ -117,12 +123,12 @@ python desktop.py --headless --port 8768
 .\.venv\Scripts\python.exe scripts/build_windows.py
 ```
 
-Windows构建采用PyInstaller onedir。`release/`输出免安装ZIP及SHA-256。锁文件记录本次Windows/Python3.13构建环境；跨平台开发可用 `requirements.txt`。GitHub Actions运行Windows/Linux测试，另提供手动Windows构建工作流。
+Windows构建采用PyInstaller onedir和动态Qt DLL。`release/`输出免安装ZIP及SHA-256。锁文件记录本次Windows/Python3.13构建环境；跨平台开发可用 `requirements.txt`。GitHub Actions运行Windows/Linux测试，另提供手动Windows构建工作流。
 
-测试包含独立最小二乘与Bartlett HAC复算、收益恒等式、因子导入和恢复、合成/真实数据混用拦截、CSV与净值转换、AI证据引用及本机接口保护。AI测试使用模拟输出，不代表已验证某个真实账户的API余额或模型判断质量。
+测试包含独立最小二乘与Bartlett HAC复算、收益恒等式、因子导入和恢复、CSV与净值转换，以及原生控件、异步结果失效、AI评审/失败降级和报告导出。AI测试使用模拟输出，不代表已验证某个真实账户的API余额或模型判断质量。
 
 ## English summary
 
-Local CH-3 strategy attribution with OLS/HAC, common-month comparisons, rolling exposures, factor scenarios, CSV imports and an optional evidence-first AI reviewer. The Windows portable launcher starts a loopback service and opens the analysis UI in your browser. All bundled examples are **synthetic**. Supply your own authorized factor and return data for real research. No trading or automatic strategy optimization is implemented.
+Native CH-3 strategy attribution with OLS/HAC, common-month comparisons, rolling exposures, factor scenarios, native CSV dialogs and an optional evidence-first AI reviewer. Version 1.1 uses Qt Widgets/QPainter directly: **no browser, web engine or local HTTP service is needed**. All bundled examples are synthetic. Supply your own authorized data for real research. No trading or automatic strategy optimization is implemented.
 
 Code: MIT. Bundled dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

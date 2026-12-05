@@ -6,10 +6,12 @@ patsy==1.0.3
 pefile==2024.8.26
 pyinstaller==6.22.3
 pyinstaller-hooks-contrib==2026.10
+PySide6_Essentials==6.12.1
 python-dateutil==4.0.0
 pytz==2026.6
 pywin32-ctypes==0.2.3
 scipy==1.18.1
 setuptools==84.2.1
+shiboken6==6.12.1
 statsmodels==0.14.6
 tzdata==2026.6

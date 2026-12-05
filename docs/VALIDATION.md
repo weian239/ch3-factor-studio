@@ -1,23 +1,18 @@
-# Version 1.0.0 validation
+# Version 1.1.0 native desktop validation
 
-Validation date: 2026-12-05. Local build: Windows 11 x64, CPython 3.13.2, PyInstaller 6.22.3. Exact build dependencies are in `requirements-build-lock.txt`.
+Validation date: 2026-12-05. Windows 11 x64, CPython 3.13.2, PyInstaller 6.22.3, PySide6 Essentials 6.12.1. Exact versions are recorded in requirements-build-lock.txt.
 
-## Completed locally
+- 20 local tests pass: independent OLS/Bartlett HAC checks, import and data-source handling, native tables/charts, native CSV dialogs, asynchronous stale-result rejection, model-review rendering/failure recovery, and safe report export.
+- The actual Windows portable ZIP was extracted into a directory containing Chinese characters and spaces. Its EXE self-test exited successfully with 72 months, 37 rolling windows, five native tabs, local evidence diagnosis, native QPainter rendering and HTML/CSV/JSON exports.
+- The native entry point imports neither webbrowser nor http.server. The self-test patches Python socket binding to fail and verifies no listener is started. The program directly invokes the local analysis functions.
+- The archive contains no WebEngine, WebView2, Chromium or web-interface static directory. Qt DLLs and required runtime components are included. No Windows font files are redistributed.
+- Only synthetic sample data are distributed; no API keys, private research returns, runtime workspaces or commercial prices are included. Qt open-source license texts and notices are included.
 
-- 13 automated tests pass. They cover independent OLS and explicit Bartlett HAC calculations, normal-reference p values, monthly accounting, rolling samples, CSV units/NAV, factor validation and persistence, data-source mixing guards, AI evidence integrity and HTTP origin/host handling.
-- The portable EXE was extracted from the actual release ZIP into a directory containing Chinese characters and spaces. Its self-test exited successfully, loading all five web assets, computing 72 months and 37 rolling windows, generating local evidence, and initializing the bundled Tcl/Tk runtime.
-- Browser checks passed for default startup, synthetic-data labels, local AI evidence, factor CSV mapping/import, blocking synthetic strategies against imported factors, strategy CSV import and 72-month analysis, and restoring the synthetic demonstration.
-- Public source and ZIP inventories were inspected. The archive contains no workspace, runtime logs, API keys, commercial prices, private research results or third-party factor datasets. Only generated synthetic examples are included.
+Artifact: `CH3FactorStudio-1.1.0-windows-x64.zip`
 
-## Release artifact
+- Size: 96,243,322 bytes.
+- SHA-256: `6ef7896d89fac57417918aaf78e583023ade68c49a785809ce766df48381d604`.
 
-`CH3FactorStudio-1.0.0-windows-x64.zip`
+GitHub Actions runs the same tests on Windows and Linux; consult the commit's current workflow status. The Windows application is the released desktop target; Linux CI uses Qt offscreen mode.
 
-- Size: 69,347,051 bytes.
-- SHA-256: `79bf52acd01cc6bf54100114bf40047cc7a7a47d60b682c8e83c7f8adfce7228`.
-
-The same checksum is distributed as `SHA256SUMS.txt`. GitHub Actions independently runs tests on Windows and Linux; consult the commit's workflow status for the current result.
-
-## Limits
-
-No real DeepSeek account was used in this validation. A user must configure their own key and verify account/network availability. Model prose remains subject to human review. No live investment or real-market performance claim is made. The executable is unsigned and is not claimed to have been tested on every Windows installation.
+No real DeepSeek account call was made. AI interface tests use mock responses and do not establish model quality, account balance or future investment performance. The executable is unsigned. Earlier browser-launcher validation is retained in VALIDATION-1.0.md for historical reference.

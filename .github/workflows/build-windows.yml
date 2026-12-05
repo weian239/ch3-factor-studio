@@ -5,6 +5,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,7 +16,10 @@ jobs:
       - run: python -m pip install -r requirements-build-lock.txt
       - run: python -B -m unittest discover -s tests -v
       - run: python scripts/build_windows.py
-      - run: dist/CH3FactorStudio/CH3FactorStudio.exe --self-test --self-test-output frozen-smoke.json --workspace workspace/frozen
+      - shell: pwsh
+        run: |
+          $proc = Start-Process -FilePath dist/CH3FactorStudio/CH3FactorStudio.exe -ArgumentList @('--self-test','--self-test-output','frozen-smoke.json','--workspace','workspace/frozen') -WindowStyle Hidden -Wait -PassThru
+          if ($proc.ExitCode -ne 0 -or -not (Test-Path frozen-smoke.json)) { throw 'Frozen self-test failed' }
       - uses: actions/upload-artifact@v4
         with:
           name: CH3FactorStudio-windows-x64
