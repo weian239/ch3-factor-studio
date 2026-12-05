@@ -16,6 +16,11 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
+      - name: Install Qt native runtime libraries on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libopengl0 libxkbcommon0
       - run: python -m pip install -r requirements.txt
       - run: python -B -m unittest discover -s tests -v
       - run: python -B desktop.py --self-test --self-test-output smoke-test.json --workspace workspace/smoke
